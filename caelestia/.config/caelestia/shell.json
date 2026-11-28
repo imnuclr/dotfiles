@@ -1,0 +1,723 @@
+{
+    "appearance": {
+        "anim": {
+            "durations": {
+                "scale": 0.7
+            }
+        },
+        "font": {
+            "body": {
+                "family": "Google Sans Flex"
+            },
+            "clock": "Google Sans Flex",
+            "headline": {
+                "family": "Google Sans Flex"
+            },
+            "label": {
+                "family": "Google Sans Flex"
+            },
+            "title": {
+                "family": "Google Sans Flex"
+            }
+        },
+        "transparency": {
+            "base": 0.95,
+            "enabled": true,
+            "layers": 0.31
+        }
+    },
+    "background": {
+        "desktopIcons": {
+            "apps": [
+                "firefox",
+                "kitty"
+            ],
+            "enabled": false,
+            "hideWithWindows": true,
+            "position": "top-left"
+        },
+        "desktopWidgets": {
+            "columns": 1,
+            "enabled": true,
+            "entries": [
+                {
+                    "col": 9,
+                    "enabled": true,
+                    "id": "calendar",
+                    "right": true,
+                    "row": 1,
+                    "type": ""
+                },
+                {
+                    "col": 1,
+                    "enabled": true,
+                    "id": "weather",
+                    "right": true,
+                    "row": 6,
+                    "type": ""
+                },
+                {
+                    "col": 10,
+                    "enabled": false,
+                    "id": "media",
+                    "right": true,
+                    "row": 16,
+                    "type": ""
+                },
+                {
+                    "col": 1,
+                    "enabled": true,
+                    "id": "battery",
+                    "right": true,
+                    "row": 1,
+                    "type": ""
+                },
+                {
+                    "col": 17,
+                    "enabled": true,
+                    "id": "todo",
+                    "right": true,
+                    "row": 7,
+                    "type": "upcoming"
+                },
+                {
+                    "col": 9,
+                    "enabled": true,
+                    "id": "sticky",
+                    "right": true,
+                    "row": 26,
+                    "type": "default"
+                },
+                {
+                    "col": 9,
+                    "enabled": true,
+                    "id": "lyrics",
+                    "right": true,
+                    "row": 18,
+                    "type": "default"
+                },
+                {
+                    "col": 9,
+                    "enabled": true,
+                    "id": "media",
+                    "right": true,
+                    "row": 9,
+                    "type": "cover"
+                },
+                {
+                    "col": 1,
+                    "enabled": true,
+                    "id": "progress",
+                    "right": true,
+                    "row": 29,
+                    "type": "compact"
+                },
+                {
+                    "col": 1,
+                    "enabled": true,
+                    "id": "sun",
+                    "right": true,
+                    "row": 19,
+                    "type": "arc"
+                },
+                {
+                    "col": 1,
+                    "enabled": true,
+                    "id": "day",
+                    "right": true,
+                    "row": 24,
+                    "type": "timeline"
+                },
+                {
+                    "col": 1,
+                    "enabled": true,
+                    "id": "resources",
+                    "right": true,
+                    "row": 13,
+                    "type": "tiles"
+                },
+                {
+                    "col": 17,
+                    "enabled": true,
+                    "id": "claude",
+                    "right": true,
+                    "row": 1,
+                    "type": "rings"
+                },
+                {
+                    "col": 17,
+                    "enabled": true,
+                    "id": "calendar",
+                    "right": true,
+                    "row": 12,
+                    "type": "today"
+                }
+            ],
+            "githubUser": "imnuclr",
+            "position": "top-right"
+        },
+        "floorEqualizer": {
+            "enabled": false
+        }
+    },
+    "bar": {
+        "activeWindow": {
+            "compact": false
+        },
+        "clock": {
+            "background": true,
+            "showDate": true,
+            "showIcon": true,
+            "showSeconds": true
+        },
+        "entries": [
+            {
+                "enabled": true,
+                "id": "logo"
+            },
+            {
+                "enabled": true,
+                "id": "workspaces"
+            },
+            {
+                "enabled": true,
+                "id": "spacer"
+            },
+            {
+                "enabled": false,
+                "id": "activeWindow"
+            },
+            {
+                "enabled": true,
+                "id": "spacer"
+            },
+            {
+                "enabled": true,
+                "id": "tray"
+            },
+            {
+                "enabled": true,
+                "id": "clock"
+            },
+            {
+                "enabled": true,
+                "id": "statusIcons"
+            },
+            {
+                "enabled": true,
+                "id": "power"
+            }
+        ],
+        "hideMiddleOnDesktop": true,
+        "mirrorPanels": true,
+        "popouts": {
+            "tray": true
+        },
+        "position": "Left",
+        "statusIcons": [
+            {
+                "enabled": true,
+                "id": "lockStatus"
+            },
+            {
+                "enabled": true,
+                "id": "audio"
+            },
+            {
+                "enabled": true,
+                "id": "bluetooth"
+            },
+            {
+                "enabled": true,
+                "id": "network"
+            },
+            {
+                "enabled": true,
+                "id": "battery"
+            }
+        ],
+        "tray": {
+            "background": true,
+            "compact": true,
+            "recolour": true
+        },
+        "workspaces": {
+            "activeTrail": true,
+            "maxWindowIcons": 5,
+            "occupiedBg": true,
+            "perMonitor": true,
+            "showWindowsOnSpecialWorkspaces": false,
+            "shown": 5,
+            "specialWorkspaces": false
+        }
+    },
+    "dashboard": {
+        "align": "Center",
+        "edge": "Top",
+        "performance": {
+            "graphColours": "Scheme",
+            "graphView": true,
+            "networkColour": "term1",
+            "showBattery": true,
+            "showMemory": true,
+            "showNetwork": true,
+            "showStorage": true,
+            "storageColour": "term5"
+        },
+        "resourceUpdateInterval": 1000,
+        "showClockSeconds": true,
+        "widgets": [
+            {
+                "enabled": true,
+                "id": "weather",
+                "zone": "top"
+            },
+            {
+                "enabled": true,
+                "id": "profile",
+                "zone": "top"
+            },
+            {
+                "enabled": true,
+                "id": "clock",
+                "zone": "bottom"
+            },
+            {
+                "enabled": true,
+                "id": "calendar",
+                "zone": "bottom"
+            },
+            {
+                "enabled": true,
+                "id": "resources",
+                "zone": "bottom"
+            },
+            {
+                "enabled": true,
+                "id": "media",
+                "zone": "right"
+            }
+        ]
+    },
+    "general": {
+        "apps": {
+            "explorer": [
+                "thunar"
+            ],
+            "playback": [
+                "/usr/bin/vlc",
+                "--started-from-file"
+            ],
+            "terminal": [
+                "foot"
+            ]
+        },
+        "battery": {
+            "powerManagement": {
+                "enabled": true,
+                "onCharging": {
+                    "disableAnimations": "",
+                    "disableBlur": "",
+                    "disableRounding": "",
+                    "disableShadows": "",
+                    "setPowerProfile": "performance",
+                    "setRefreshRate": ""
+                },
+                "onUnplugged": {
+                    "disableAnimations": "",
+                    "disableBlur": "",
+                    "disableRounding": "",
+                    "disableShadows": "",
+                    "setPowerProfile": "balanced",
+                    "setRefreshRate": ""
+                },
+                "profileBehaviors": {
+                    "balanced": {
+                        "disableAnimations": "enable",
+                        "disableBlur": "disable",
+                        "disableRounding": "enable",
+                        "disableShadows": "enable",
+                        "setRefreshRate": "120"
+                    },
+                    "performance": {
+                        "disableAnimations": "enable",
+                        "disableBlur": "enable",
+                        "disableRounding": "enable",
+                        "disableShadows": "enable",
+                        "setRefreshRate": "120"
+                    },
+                    "powerSaver": {
+                        "disableAnimations": "disable",
+                        "disableBlur": "disable",
+                        "disableRounding": "disable",
+                        "disableShadows": "disable",
+                        "setRefreshRate": "60"
+                    }
+                },
+                "shellShutdown": {
+                    "level": 10
+                },
+                "thresholds": [
+                    {
+                        "disableAnimations": "",
+                        "disableBlur": "",
+                        "disableRounding": "",
+                        "disableShadows": "",
+                        "level": 30,
+                        "setPowerProfile": "power-saver",
+                        "setRefreshRate": "60"
+                    }
+                ]
+            }
+        },
+        "idle": {
+            "timeouts": [
+                {
+                    "enabled": true,
+                    "idleAction": "lock",
+                    "timeout": 600
+                },
+                {
+                    "enabled": true,
+                    "idleAction": "dpms off",
+                    "returnAction": "dpms on",
+                    "timeout": 900
+                },
+                {
+                    "enabled": true,
+                    "idleAction": [
+                        "suspendThenHibernate"
+                    ],
+                    "timeout": 1800
+                }
+            ]
+        },
+        "logo": "/home/imnuclr/.local/share/caelestia/assets/logo.png"
+    },
+    "hotCorners": {
+        "topLeft": "Overview",
+        "topRight": "None"
+    },
+    "launcher": {
+        "align": "Center",
+        "edge": "Bottom",
+        "hiddenApps": [
+            "org.gnome.Meld",
+            "dev.noctalia.Noctalia"
+        ],
+        "showOnHover": false
+    },
+    "lock": {
+        "elements": [
+            {
+                "anchor": "tl",
+                "enabled": true,
+                "h": 0,
+                "id": "weather",
+                "opacity": 1,
+                "options": {
+                },
+                "rotation": 0,
+                "scale": 0.9,
+                "showOn": "always",
+                "w": 0,
+                "x": 0.0375,
+                "y": 0.0667
+            },
+            {
+                "anchor": "tr",
+                "enabled": true,
+                "h": 0,
+                "id": "status",
+                "opacity": 1,
+                "options": {
+                },
+                "rotation": 0,
+                "scale": 0.9,
+                "showOn": "always",
+                "w": 0,
+                "x": 0.9625,
+                "y": 0.0667
+            },
+            {
+                "anchor": "t",
+                "enabled": true,
+                "h": 0,
+                "id": "date",
+                "opacity": 1,
+                "options": {
+                    "size": "title",
+                    "weight": "bold"
+                },
+                "rotation": 0,
+                "scale": 1.15,
+                "showOn": "always",
+                "w": 0,
+                "x": 0.5,
+                "y": 0.09
+            },
+            {
+                "anchor": "t",
+                "enabled": true,
+                "h": 0,
+                "id": "clock",
+                "opacity": 1,
+                "options": {
+                },
+                "rotation": 0,
+                "scale": 0.85,
+                "showOn": "always",
+                "w": 0,
+                "x": 0.5,
+                "y": 0.15
+            },
+            {
+                "anchor": "t",
+                "enabled": true,
+                "h": 0,
+                "id": "avatar",
+                "opacity": 1,
+                "options": {
+                },
+                "rotation": 0,
+                "scale": 0.95,
+                "showOn": "always",
+                "w": 0,
+                "x": 0.5010416666666667,
+                "y": 0.6666666666666667
+            },
+            {
+                "anchor": "t",
+                "enabled": true,
+                "h": 0,
+                "id": "username",
+                "opacity": 1,
+                "options": {
+                    "size": "title",
+                    "weight": "bold"
+                },
+                "rotation": 0,
+                "scale": 1,
+                "showOn": "always",
+                "w": 0,
+                "x": 0.5,
+                "y": 0.74
+            },
+            {
+                "anchor": "t",
+                "enabled": true,
+                "h": 0,
+                "id": "password",
+                "opacity": 1,
+                "options": {
+                },
+                "rotation": 0,
+                "scale": 1,
+                "showOn": "always",
+                "w": 0,
+                "x": 0.5,
+                "y": 0.79
+            },
+            {
+                "anchor": "t",
+                "enabled": true,
+                "h": 0,
+                "id": "session",
+                "opacity": 1,
+                "options": {
+                },
+                "rotation": 0,
+                "scale": 0.85,
+                "showOn": "always",
+                "w": 0,
+                "x": 0.5,
+                "y": 0.88
+            }
+        ],
+        "enableSessionControls": true,
+        "layout": "minimal",
+        "useWallpaper": false,
+        "widgets": [
+            {
+                "column": "left",
+                "enabled": true,
+                "id": "weather",
+                "weight": 1.1415502929687498
+            },
+            {
+                "column": "left",
+                "enabled": false,
+                "id": "fetch",
+                "weight": 0.899928466796875
+            },
+            {
+                "column": "left",
+                "enabled": true,
+                "id": "media",
+                "weight": 1.0585212402343753
+            },
+            {
+                "column": "right",
+                "enabled": true,
+                "id": "resources",
+                "weight": 0.794
+            },
+            {
+                "column": "right",
+                "enabled": true,
+                "id": "battery",
+                "weight": 0.303
+            },
+            {
+                "column": "right",
+                "enabled": true,
+                "id": "notifs",
+                "weight": 2.103
+            }
+        ]
+    },
+    "notch": {
+        "align": "Center",
+        "artistFirst": false,
+        "maxTitleWidth": 500,
+        "notifApps": [
+        ],
+        "showArtist": true,
+        "showDuration": 3000,
+        "showWithWindows": false
+    },
+    "notifPopout": {
+        "side": "Right"
+    },
+    "notifs": {
+        "defaultExpireTimeout": 5000,
+        "expire": true,
+        "fullscreen": "On",
+        "groupPreviewNum": 10,
+        "openExpanded": true,
+        "silencedApps": [
+        ]
+    },
+    "osd": {
+        "side": "Right"
+    },
+    "overview": {
+        "onlyInUse": false
+    },
+    "paths": {
+        "mediaGif": "/home/imnuclr/.local/share/caelestia/assets/mediaGif.gif",
+        "sessionGif": "/home/imnuclr/.local/share/caelestia/assets/sessionGif.gif"
+    },
+    "services": {
+        "audioIncrement": 0.05,
+        "brightnessIncrement": 0.05,
+        "clockFormat": "TwelveHour",
+        "dataUnits": "Decimal",
+        "equalizer": false,
+        "gpuType": "Auto",
+        "repoPath": "",
+        "sensorUnits": "Celsius",
+        "smartScheme": true,
+        "soundEffects": {
+            "enabled": false,
+            "sfxVolume": 0.6999999999999998
+        },
+        "updateBranch": "main",
+        "visualiserBars": 50,
+        "weatherLocation": "",
+        "weatherUnits": "Celsius"
+    },
+    "session": {
+        "side": "Right"
+    },
+    "sidebar": {
+        "aiChat": true,
+        "fullHeight": true,
+        "showOnHover": true,
+        "side": "Right"
+    },
+    "utilities": {
+        "cards": {
+            "order": [
+                {
+                    "id": "keepAwake",
+                    "size": "compact"
+                },
+                {
+                    "id": "recorder",
+                    "size": "normal"
+                },
+                {
+                    "id": "phoneShare",
+                    "size": "normal"
+                },
+                {
+                    "id": "quickToggles",
+                    "size": "normal"
+                }
+            ],
+            "phoneShare": false,
+            "quickToggles": true
+        },
+        "maxToasts": 10,
+        "quickToggles": [
+            {
+                "enabled": true,
+                "id": "wifi",
+                "span": 1
+            },
+            {
+                "enabled": true,
+                "id": "bluetooth",
+                "span": 1
+            },
+            {
+                "enabled": true,
+                "id": "mic",
+                "span": 1
+            },
+            {
+                "enabled": true,
+                "id": "settings",
+                "span": 1
+            },
+            {
+                "enabled": true,
+                "id": "gameMode",
+                "span": 1
+            },
+            {
+                "enabled": true,
+                "id": "dnd",
+                "span": 1
+            },
+            {
+                "enabled": false,
+                "id": "vpn",
+                "span": 1
+            },
+            {
+                "enabled": false,
+                "id": "airplay",
+                "span": 1
+            },
+            {
+                "enabled": false,
+                "id": "phoneControl",
+                "span": 1
+            },
+            {
+                "enabled": true,
+                "id": "timer",
+                "span": 1
+            }
+        ],
+        "toasts": {
+            "edge": "Bottom",
+            "fullscreen": "important",
+            "repoUpdateAvailable": true,
+            "side": "Right",
+            "vpnChanged": false
+        }
+    }
+}

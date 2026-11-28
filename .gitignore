@@ -1,0 +1,15 @@
+# secrets
+fish_variables
+*.key
+.env
+
+# backups
+*.bak
+*.bak-*
+*.backup-*
+*.pre-*
+*.before-*
+
+# regenerated from the wallpaper
+.config/hypr/scheme/current.lua
+.config/btop/themes/

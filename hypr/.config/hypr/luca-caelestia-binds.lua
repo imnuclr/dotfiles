@@ -1,0 +1,17 @@
+-- luca-caelestia keybinds, loaded only while luca-caelestia owns the session.
+--
+-- shellctl reads this from ~/.config/hypr/shellctl-binds.lua.
+--
+-- This fork registers the same caelestia:* globals as the caelestia entry does
+-- -- it is a fork of cykler-caelestia, branched 2026-11-01 -- and your own
+-- caelestia dots already bind every one of them unconditionally from
+-- hyprland/keybinds.lua. So there is nothing this file has to claim, and it
+-- starts empty like caelestia-binds.lua.
+--
+-- Put overrides here if you want this fork's keys to differ from caelestia's:
+--
+--     hl.unbind("SUPER + SPACE")
+--     hl.bind("SUPER + SPACE", hl.dsp.global("caelestia:launcher"))
+--
+-- Anything bound elsewhere in your config needs hl.unbind first, or Hyprland
+-- fires both.

@@ -1,0 +1,7 @@
+{
+    "morning": "",
+    "afternoon": "",
+    "evening": "",
+    "night": "",
+    "format": "{icon} {greeting}, {user}"
+}

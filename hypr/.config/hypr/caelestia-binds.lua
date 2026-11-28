@@ -1,0 +1,10 @@
+-- caelestia keybinds, loaded only while caelestia owns the session.
+--
+-- shellctl reads this from ~/.config/hypr/shellctl-binds.lua. Bind as usual:
+--
+--     hl.bind("SUPER + SPACE", hl.dsp.global("caelestia:launcher"))
+--
+-- Anything bound elsewhere in your config needs hl.unbind first, or Hyprland
+-- fires both. caelestia's own binds already come from your caelestia dots
+-- (hyprland/keybinds.lua), so this file is for overrides on top of them and
+-- starts empty.

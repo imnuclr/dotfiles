@@ -1,0 +1,28 @@
+# Written by Stratum from the shell's colours. Changes are overwritten.
+[colors.primary]
+background = "#151218"
+foreground = "#e7e0e8"
+[colors.cursor]
+cursor = "#d3bcfd"
+text = "#151218"
+[colors.selection]
+background = "#d3bcfd"
+text = "#38265c"
+[colors.normal]
+black = "#36343a"
+red = "#ffb4ab"
+green = "#a4cddf"
+yellow = "#dfa4bd"
+blue = "#d3bcfd"
+magenta = "#f0b7c5"
+cyan = "#cdc2db"
+white = "#cbc4cf"
+[colors.bright]
+black = "#a9a3ad"
+red = "#ffc2ba"
+green = "#b4d6e5"
+yellow = "#e5b4c9"
+blue = "#dbc8fd"
+magenta = "#f3c4cf"
+cyan = "#d6cde1"
+white = "#e7e0e8"
