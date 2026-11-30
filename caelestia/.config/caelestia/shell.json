@@ -149,8 +149,16 @@
                     "enabled": true,
                     "id": "calendar",
                     "right": true,
-                    "row": 12,
+                    "row": 18,
                     "type": "today"
+                },
+                {
+                    "col": 17,
+                    "enabled": true,
+                    "id": "events",
+                    "right": true,
+                    "row": 12,
+                    "type": "next"
                 }
             ],
             "githubUser": "imnuclr",
@@ -336,12 +344,12 @@
                         "disableAnimations": "enable",
                         "disableBlur": "disable",
                         "disableRounding": "enable",
-                        "disableShadows": "enable",
+                        "disableShadows": "disable",
                         "setRefreshRate": "120"
                     },
                     "performance": {
                         "disableAnimations": "enable",
-                        "disableBlur": "enable",
+                        "disableBlur": "disable",
                         "disableRounding": "enable",
                         "disableShadows": "enable",
                         "setRefreshRate": "120"
@@ -401,6 +409,9 @@
     "launcher": {
         "align": "Center",
         "edge": "Bottom",
+        "favouriteApps": [
+            "code"
+        ],
         "hiddenApps": [
             "org.gnome.Meld",
             "dev.noctalia.Noctalia"
