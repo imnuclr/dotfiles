@@ -31,6 +31,11 @@ scheme change through the caelestia `theme.postHook` in `cli.json`; run it by ha
 python3 ~/.config/obsidian/render.py
 ```
 
+It also installs and enables the `sub-divider` plugin and snippet from
+`caelestia/.config/obsidian/sub-divider/` in each vault: a line of 5+ dashes
+(`-----`) renders as a short centred divider for sub-sections, while `---` stays
+full width.
+
 ## Not tracked
 
 Secrets (`fish_variables`, API keys), backups, and files regenerated from the

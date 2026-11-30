@@ -5,8 +5,10 @@ Reads the live scheme at $XDG_STATE_HOME/caelestia/scheme.json (defaults to
 ~/.local/state/caelestia/scheme.json) and installs a full Material You theme
 into every registered vault at <vault>/.obsidian/themes/cykler-caelestia/,
 then selects it in appearance.json. It supersedes the old `caelestia` colour
-snippet, which gets disabled. Safe to re-run; follows the wallpaper via the
-caelestia theme.postHook in ~/.config/caelestia/cli.json.
+snippet, which gets disabled. Also installs and enables the sub-divider plugin
+and snippet (sub-divider/ next to this script), which render `-----` as a
+short divider. Safe to re-run; follows the wallpaper via the caelestia
+theme.postHook in ~/.config/caelestia/cli.json.
 """
 
 import colorsys
@@ -14,12 +16,15 @@ import math
 import json
 import os
 import pathlib
+import shutil
 
 HOME = pathlib.Path.home()
 SCHEME = pathlib.Path(os.environ.get("XDG_STATE_HOME", HOME / ".local/state")) / "caelestia" / "scheme.json"
 OBSIDIAN_JSON = HOME / ".config/obsidian/obsidian.json"
 THEME_NAME = "cykler-caelestia"
 OLD_SNIPPET = "caelestia"
+SUB_DIVIDER = "sub-divider"
+SUB_DIVIDER_SRC = pathlib.Path(__file__).resolve().parent / SUB_DIVIDER
 VERSION = "1.0.0"
 
 MANIFEST = {
@@ -931,14 +936,46 @@ def select_theme(vault: pathlib.Path) -> str:
     if data.get("cssTheme") != THEME_NAME:
         data["cssTheme"] = THEME_NAME
         changed.append("theme selected")
-    snippets = data.get("enabledCssSnippets", [])
+    snippets = data.setdefault("enabledCssSnippets", [])
     if OLD_SNIPPET in snippets:
         snippets.remove(OLD_SNIPPET)
         changed.append(f"old '{OLD_SNIPPET}' snippet disabled")
+    if SUB_DIVIDER not in snippets:
+        snippets.append(SUB_DIVIDER)
+        changed.append(f"'{SUB_DIVIDER}' snippet enabled")
     if not changed:
         return "already selected"
     appearance.write_text(json.dumps(data, indent=2) + "\n")
     return ", ".join(changed)
+
+
+def _sync(src: pathlib.Path, dst: pathlib.Path) -> bool:
+    if dst.is_file() and dst.read_bytes() == src.read_bytes():
+        return False
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(src, dst)
+    return True
+
+
+def install_sub_divider(vault: pathlib.Path) -> str:
+    if not SUB_DIVIDER_SRC.is_dir():
+        return f"{SUB_DIVIDER}/ source missing - skipped"
+    obsidian = vault / ".obsidian"
+    plugin_dir = obsidian / "plugins" / SUB_DIVIDER
+    copied = [_sync(SUB_DIVIDER_SRC / name, plugin_dir / name) for name in ("main.js", "manifest.json")]
+    copied.append(_sync(SUB_DIVIDER_SRC / f"{SUB_DIVIDER}.css", obsidian / "snippets" / f"{SUB_DIVIDER}.css"))
+
+    changed = ["files updated"] if any(copied) else []
+    plugins_json = obsidian / "community-plugins.json"
+    try:
+        plugins = json.loads(plugins_json.read_text()) if plugins_json.is_file() else []
+    except json.JSONDecodeError:
+        return "community-plugins.json unreadable - enable sub-divider by hand"
+    if SUB_DIVIDER not in plugins:
+        plugins.append(SUB_DIVIDER)
+        plugins_json.write_text(json.dumps(plugins, indent=2) + "\n")
+        changed.append("plugin enabled")
+    return f"{SUB_DIVIDER}: " + (", ".join(changed) if changed else "up to date")
 
 
 def main() -> None:
@@ -975,6 +1012,7 @@ def main() -> None:
         print(f"{vault.name}:")
         print(f"  themes/{THEME_NAME}/ written")
         print(f"  {select_theme(vault)}")
+        print(f"  {install_sub_divider(vault)}")
 
 
 if __name__ == "__main__":

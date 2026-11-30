@@ -1,0 +1,9 @@
+{
+  "id": "sub-divider",
+  "name": "Sub Divider",
+  "version": "1.0.0",
+  "minAppVersion": "1.0.0",
+  "description": "Renders ----- (5+ dashes) as a smaller divider.",
+  "author": "cykler",
+  "isDesktopOnly": false
+}

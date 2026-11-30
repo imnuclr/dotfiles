@@ -1,0 +1,24 @@
+/* Smaller divider: ----- (5+ dashes, via sub-divider plugin) or <hr class="sub"> */
+hr.sub,
+.markdown-rendered hr.sub,
+.markdown-source-view.mod-cm6 .hr.sub-hr hr {
+  width: 40%;
+  flex: 0 0 40%;
+  margin: 1.2em auto;
+  border: none;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--hr-color) 20%,
+    var(--hr-color) 80%,
+    transparent
+  );
+}
+
+.markdown-source-view.mod-cm6 .hr.sub-hr {
+  justify-content: center;
+}
+.markdown-source-view.mod-cm6 .hr.sub-hr hr {
+  margin: 0 auto;
+}
