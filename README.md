@@ -1,6 +1,7 @@
 # dotfiles
 
-Hyprland + [caelestia](https://github.com/cykler01/cykler-caelestia) setup on CachyOS, managed with GNU Stow.
+Hyprland + [caelestia](https://github.com/cykler01/cykler-caelestia) setup for Arch (CachyOS) and Fedora,
+managed with GNU Stow.
 
 ## Packages
 
@@ -12,13 +13,80 @@ Hyprland + [caelestia](https://github.com/cykler01/cykler-caelestia) setup on Ca
 
 ## Install
 
+Start from a fresh install with a normal user that can `sudo`. Both guides end in the
+same place: Hyprland under uwsm, the caelestia shell, and these dotfiles stowed into `$HOME`.
+
+### Arch / CachyOS
+
+1. **Packages.** Everything is in the repos except VSCodium and qtengine, which come from
+   the AUR (any helper; `paru` shown):
+
+   ```sh
+   sudo pacman -S --needed \
+       hyprland uwsm xdg-desktop-portal-hyprland xdg-desktop-portal-gtk \
+       stow git curl \
+       foot kitty alacritty fish neovim micro btop fastfetch starship \
+       fuzzel swappy thunar firefox pwvucontrol \
+       playerctl wireplumber wl-clipboard cliphist trash-cli gammastep \
+       gnome-keyring geoclue xorg-xhost bluez-utils
+   paru -S vscodium-bin qtengine
+   ```
+
+2. **The caelestia shell.** Clones and builds
+   [cykler-caelestia](https://github.com/cykler01/cykler-caelestia), dependencies included:
+
+   ```sh
+   cd ~ && curl -fsSL https://raw.githubusercontent.com/cykler01/cykler-caelestia/main/bootstrap.sh | bash
+   ```
+
+3. **The dotfiles.**
+
+   ```sh
+   git clone https://github.com/imnuclr/dotfiles ~/dotfiles
+   cd ~/dotfiles
+   stow -t ~ caelestia hypr terminal
+   mkdir -p ~/.config/stratum && echo caelestia > ~/.config/stratum/active-shell
+   ```
+
+4. **Log in.** Log out, pick **Hyprland (uwsm-managed)** on the login screen, and log in.
+   The shell starts by itself.
+
+### Fedora (45+)
+
+One script does all of it, Workstation's GNOME left alongside:
+
 ```sh
 git clone https://github.com/imnuclr/dotfiles ~/dotfiles
-cd ~/dotfiles
-stow caelestia hypr terminal
+~/dotfiles/fedora/install.sh
 ```
 
-Each package mirrors `$HOME`, so `stow <package>` symlinks its files into place.
+Then log out, pick **Hyprland (uwsm-managed)**, and log in. It's safe to run again.
+
+What [`fedora/install.sh`](fedora/install.sh) does, since Fedora packages things differently:
+
+| Step | From |
+|------|------|
+| Hyprland, uwsm, the Hyprland portal | the [`sdegler/hyprland`](https://copr.fedorainfracloud.org/coprs/sdegler/hyprland/) COPR |
+| Terminals, editors, fuzzel, swappy, Thunar, Firefox, clipboard and media tools | Fedora's repos |
+| starship | its release binary, into `/usr/local/bin` |
+| VSCodium | [VSCodium's RPM repo](https://github.com/VSCodium/vscodium/blob/master/docs/index.md#install-on-fedora--rhel--centos--rockylinux--opensuse-rpm-package) |
+| pwvucontrol | Flathub, with a `pwvucontrol` wrapper in `/usr/local/bin` |
+| The caelestia shell | `bootstrap.sh`, as on Arch. Its installer builds what Fedora doesn't package |
+| The dotfiles | `stow`, plus `~/.config/stratum/active-shell` set to `caelestia` |
+
+Not on Fedora: **qtengine** (AUR-only), so Qt apps use their default look.
+
+### Things to know
+
+- **Use the uwsm session**, not plain "Hyprland". The env in `hypr/.config/uwsm/` is only
+  read under uwsm, and on Fedora `xdg-desktop-portal` won't start without the
+  `graphical-session.target` uwsm brings up, so screenshots, screen sharing and Flatpak
+  file pickers break without it.
+- **`~/.config/stratum/active-shell`** picks the shell `shellctl-binds.lua` starts. It isn't
+  tracked, and without it the default is stratum, which leaves a fresh machine with no shell.
+- **`stow` refuses to overwrite real files.** If it reports conflicts, move those files
+  aside and run it again. Each package mirrors `$HOME`, so `stow <package>` symlinks its
+  files into place.
 
 ## Obsidian theme
 
