@@ -84,6 +84,12 @@ if ! stow -t "$HOME" caelestia hypr terminal; then
     exit 1
 fi
 
+# shell.json isn't tracked (the shell rewrites it constantly); a new machine
+# starts from the defaults, which never replace settings already there
+if [[ ! -e "$HOME/.config/caelestia/shell.json" ]]; then
+    cp "$DOTFILES/defaults/caelestia/shell.json" "$HOME/.config/caelestia/shell.json"
+fi
+
 # shellctl-binds.lua starts whichever shell this names, and falls back to
 # stratum without it. Not tracked, so a fresh machine needs it written once.
 if [[ ! -s "$HOME/.config/stratum/active-shell" ]]; then

@@ -13,3 +13,7 @@ fish_variables
 # regenerated from the wallpaper
 .config/hypr/scheme/current.lua
 .config/btop/themes/
+
+# live shell settings: the shell rewrites this on every change, and it holds
+# per-machine values. New machines start from defaults/caelestia/shell.json
+caelestia/.config/caelestia/shell.json

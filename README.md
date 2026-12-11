@@ -45,6 +45,7 @@ same place: Hyprland under uwsm, the caelestia shell, and these dotfiles stowed 
    git clone https://github.com/imnuclr/dotfiles ~/dotfiles
    cd ~/dotfiles
    stow -t ~ caelestia hypr terminal
+   cp -n defaults/caelestia/shell.json ~/.config/caelestia/shell.json
    mkdir -p ~/.config/stratum && echo caelestia > ~/.config/stratum/active-shell
    ```
 
@@ -72,7 +73,7 @@ What [`fedora/install.sh`](fedora/install.sh) does, since Fedora packages things
 | VSCodium | [VSCodium's RPM repo](https://github.com/VSCodium/vscodium/blob/master/docs/index.md#install-on-fedora--rhel--centos--rockylinux--opensuse-rpm-package) |
 | pwvucontrol | Flathub, with a `pwvucontrol` wrapper in `/usr/local/bin` |
 | The caelestia shell | `bootstrap.sh`, as on Arch. Its installer builds what Fedora doesn't package |
-| The dotfiles | `stow`, plus `~/.config/stratum/active-shell` set to `caelestia` |
+| The dotfiles | `stow`, the default `shell.json`, and `~/.config/stratum/active-shell` set to `caelestia` |
 
 Not on Fedora: **qtengine** (AUR-only), so Qt apps use their default look.
 
@@ -84,6 +85,11 @@ Not on Fedora: **qtengine** (AUR-only), so Qt apps use their default look.
   file pickers break without it.
 - **`~/.config/stratum/active-shell`** picks the shell `shellctl-binds.lua` starts. It isn't
   tracked, and without it the default is stratum, which leaves a fresh machine with no shell.
+- **Shell settings start from `defaults/caelestia/shell.json`.** The live
+  `~/.config/caelestia/shell.json` isn't tracked: the shell rewrites it on every change,
+  and it holds per-machine values like the weather location. The defaults are only
+  copied in when a machine has no `shell.json` yet, so they never overwrite your settings.
+  The file is currently empty (`{}`), which means caelestia's built-in defaults.
 - **`stow` refuses to overwrite real files.** If it reports conflicts, move those files
   aside and run it again. Each package mirrors `$HOME`, so `stow <package>` symlinks its
   files into place.
