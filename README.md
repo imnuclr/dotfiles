@@ -72,10 +72,10 @@ What [`fedora/install.sh`](fedora/install.sh) does, since Fedora packages things
 | starship | its release binary, into `/usr/local/bin` |
 | VSCodium | [VSCodium's RPM repo](https://github.com/VSCodium/vscodium/blob/master/docs/index.md#install-on-fedora--rhel--centos--rockylinux--opensuse-rpm-package) |
 | pwvucontrol | Flathub, with a `pwvucontrol` wrapper in `/usr/local/bin` |
+| qtengine (the Qt platform theme) | built from source, Qt6 only, into Fedora's Qt plugin dir |
 | The caelestia shell | `bootstrap.sh`, as on Arch. Its installer builds what Fedora doesn't package |
 | The dotfiles | `stow`, the default `shell.json`, and `~/.config/stratum/active-shell` set to `caelestia` |
 
-Not on Fedora: **qtengine** (AUR-only), so Qt apps use their default look.
 
 ### Things to know
 

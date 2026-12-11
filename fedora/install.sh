@@ -28,8 +28,28 @@ sudo dnf install -y --skip-unavailable \
     foot kitty alacritty fish neovim micro btop fastfetch \
     fuzzel swappy Thunar firefox \
     playerctl wireplumber wl-clipboard cliphist trash-cli gammastep \
-    gnome-keyring geoclue2-demos xhost \
+    gnome-keyring geoclue2-demos xhost papirus-icon-theme \
     /usr/bin/mpris-proxy
+
+# qtengine (QT_QPA_PLATFORMTHEME in uwsm/env and env.lua) is AUR-only, so it's
+# built here. Qt6 only: Qt5 would pull in the whole KDE Frameworks 5 stack.
+# Its plugin dir defaults to lib/, Fedora's Qt looks in lib64/, hence qtpaths6.
+sudo dnf install -y cmake ninja-build gcc-c++ extra-cmake-modules \
+    qt6-qtbase-devel qt6-qtbase-private-devel \
+    kf6-kcolorscheme-devel kf6-kconfig-devel kf6-kiconthemes-devel kf6-kconfigwidgets-devel
+if [[ ! -e "$(qtpaths6 --plugin-dir)/platformthemes/libqt6engine-plugin.so" ]]; then
+    echo "==> qtengine"
+    tmp=$(mktemp -d)
+    curl -fsSL https://github.com/kossLAN/qtengine/archive/refs/tags/0.2.4.tar.gz | tar -xz -C "$tmp"
+    (
+        cd "$tmp/qtengine-0.2.4"
+        cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr \
+            -DBUILD_QT5=OFF -DQT6_PLUGINDIR="$(qtpaths6 --plugin-dir)" -Wno-dev
+        cmake --build build
+        sudo cmake --install build
+    )
+    rm -rf "$tmp"
+fi
 
 # starship isn't in Fedora's repos: the release binary, into /usr/local/bin
 if ! command -v starship >/dev/null; then
@@ -100,8 +120,4 @@ fi
 cat <<'EOF'
 
 Done. Log out and choose "Hyprland (uwsm-managed)" on the login screen.
-
-Not on Fedora:
-  qtengine  (QT_QPA_PLATFORMTHEME in hypr/.config/uwsm/env) is AUR-only, so
-            Qt apps fall back to their default look.
 EOF
