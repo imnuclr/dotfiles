@@ -44,7 +44,7 @@ same place: Hyprland under uwsm, the caelestia shell, and these dotfiles stowed 
    ```sh
    git clone https://github.com/imnuclr/dotfiles ~/dotfiles
    cd ~/dotfiles
-   stow -t ~ caelestia hypr terminal
+   stow --no-folding -t ~ caelestia hypr terminal
    cp -n defaults/caelestia/shell.json ~/.config/caelestia/shell.json
    mkdir -p ~/.config/stratum && echo caelestia > ~/.config/stratum/active-shell
    ```

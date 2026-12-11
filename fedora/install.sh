@@ -79,7 +79,7 @@ fi
 
 echo "==> Linking the dotfiles"
 cd "$DOTFILES"
-if ! stow -t "$HOME" caelestia hypr terminal; then
+if ! stow --no-folding -t "$HOME" caelestia hypr terminal; then
     echo "stow hit files that already exist (see above). Move them aside and run this again." >&2
     exit 1
 fi
