@@ -21,7 +21,15 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("gsettings set org.gnome.desktop.interface cursor-size " .. vars.cursorSize)
 
     -- Location provider and night light
-    hl.exec_cmd("/usr/lib/geoclue-2.0/demos/agent")
+    -- /usr/lib on Arch, /usr/libexec on Fedora
+    for _, agent in ipairs({ "/usr/lib/geoclue-2.0/demos/agent", "/usr/libexec/geoclue-2.0/demos/agent" }) do
+        local f = io.open(agent)
+        if f then
+            f:close()
+            hl.exec_cmd(agent)
+            break
+        end
+    end
     hl.exec_cmd("sleep 1 && gammastep")
 
     -- Forward bluetooth media commands to MPRIS
